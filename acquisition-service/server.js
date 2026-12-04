@@ -1,12 +1,12 @@
 'use strict';
 
-const Sample = require('../models/sample.model');
+const express = require('express');
+const acquisitionController = require('./controllers/acquisition.controller');
 
-async function saveSample(sampleData) {
-  const sample = await Sample.create(sampleData);
-  return sample;
-}
+const app = express();
+app.use(express.json());
 
-module.exports = {
-  saveSample
-};
+app.get('/health', acquisitionController.getHealth);
+app.post('/samples', acquisitionController.createSample);
+
+module.exports = app;
