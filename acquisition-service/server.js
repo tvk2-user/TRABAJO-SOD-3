@@ -1,12 +1,27 @@
 'use strict';
 
-const express = require('express');
-const acquisitionController = require('./controllers/acquisition.controller');
+require('dotenv').config();
 
-const app = express();
-app.use(express.json());
+const mongoose = require('mongoose');
+const app = require('./src/app');
 
-app.get('/health', acquisitionController.getHealth);
-app.post('/samples', acquisitionController.createSample);
+const PORT = process.env.PORT || 3001;
+const MONGO_URI = process.env.MONGO_URI;
 
-module.exports = app;
+async function iniciar() {
+  if (!MONGO_URI) {
+    throw new Error('Falta la variable de entorno MONGO_URI');
+  }
+
+  await mongoose.connect(MONGO_URI);
+  console.log('Conectado a MongoDB');
+
+  app.listen(PORT, () => {
+    console.log(`Servidor en http://localhost:${PORT}`);
+  });
+}
+
+iniciar().catch((error) => {
+  console.error('Error al iniciar el servidor:', error);
+  process.exit(1);
+});
