@@ -1,1 +1,14 @@
-
+{
+  "name": "prediction-service",
+  "version": "1.0.0",
+  "description": "Microservicio de predicción de consumo eléctrico con ONNX Runtime y MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "mongoose": "^8.8.2",
+    "onnxruntime-node": "^1.19.0"
+  }
+}
