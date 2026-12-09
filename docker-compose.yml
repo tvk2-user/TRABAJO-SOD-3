@@ -1,0 +1,98 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    container_name: mongodb
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "127.0.0.1:27018:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  acquisition-service:
+    build:
+      context: ./acquisition-service
+      dockerfile: Dockerfile
+    container_name: acquisition-service
+    restart: unless-stopped
+    environment:
+      - PORT=${PORT_ACQ:-3001}
+      - MONGO_URI=${MONGO_URI:-mongodb://mongodb:27017/prediction}
+      - KUNNA_URL=${KUNNA_URL}
+      - TOKEN=${TOKEN}
+      - KUNNA_ALIAS=${KUNNA_ALIAS}
+      - NODE_TLS_REJECT_UNAUTHORIZED=0
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    ports:
+      - "${PORT_ACQ:-3001}:${PORT_ACQ:-3001}"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >
+          fetch('http://localhost:${PORT_ACQ:-3001}/health')
+          .then(async r => process.exit(r.ok &&
+            (await r.json()).status === 'ok' ? 0 : 1))
+          .catch(() => process.exit(1))
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  prediction-service:
+    build:
+      context: ./prediction-service
+      dockerfile: Dockerfile
+    container_name: prediction-service
+    restart: unless-stopped
+    environment:
+      - PORT=${PORT_PRE:-3002}
+      - MONGO_URI=${MONGO_URI:-mongodb://mongodb:27017/prediction}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    ports:
+      - "${PORT_PRE:-3002}:${PORT_PRE:-3002}"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >
+          fetch('http://localhost:${PORT_PRE:-3002}/ready')
+          .then(async r => process.exit(r.ok &&
+            (await r.json()).ready === true ? 0 : 1))
+          .catch(() => process.exit(1))
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  orchestrator-service:
+    build:
+      context: ./orchestrator-service
+      dockerfile: Dockerfile
+    container_name: orchestrator-service
+    restart: unless-stopped
+    environment:
+      - PORT=${PORT_ORQ:-8080}
+      - ACQUISITION_URL=${ACQUISITION_URL:-http://acquisition-service:3001/samples}
+      - PREDICTION_URL=${PREDICTION_URL:-http://prediction-service:3002/predictions}
+    depends_on:
+      acquisition-service:
+        condition: service_healthy
+      prediction-service:
+        condition: service_healthy
+    ports:
+      - "${PORT_ORQ:-8080}:${PORT_ORQ:-8080}"
+
+volumes:
+  mongo-data:
