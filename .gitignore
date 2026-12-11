@@ -1,0 +1,8 @@
+.env
+
+# Dependencias y secretos
+node_modules/
+**/node_modules/
+.env
+.env.*
+!.env.example
