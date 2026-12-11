@@ -1,5 +1,6 @@
 # TRABAJO-SOD-3
 
+
 ## Comandos
 
 # PARA UNA TERMINAL
@@ -15,6 +16,10 @@ env | grep -E "^(ACQUISITION_URL|PREDICTION_URL|PORT|PORT_ACQ|PORT_PRE|PORT_ORQ)
 Aquí tienes los comandos preparados para trabajar en **4 terminales** (tres para mantener los microservicios ejecutándose y una cuarta para comprobar salud y lanzar el flujo completo).
 
 ---
+
+Esa salida muestra que **ninguno de los tres servicios está levantado ahora mismo**: `ps aux | grep "node server.js"` no devolvió ningún proceso activo y las tres llamadas a `/health` (`3001`, `3002` y `8080`) salieron vacías porque ninguno respondió.
+
+Para arrancar todo en tu esquema de **4 terminales**, pon un servicio en cada una de las tres primeras y deja la cuarta para comprobar y lanzar la prueba:
 
 ### Terminal 1 — `acquisition-service` (puerto `3001`)
 
@@ -47,17 +52,23 @@ PORT="${PORT_ORQ:-8080}" npm start
 
 1. **Comprobar que los 3 servicios están activos y sanos:**
 
+### Terminal 4 — Comprobación y prueba final
+
+Espera a que veas en las otras terminales que los tres arrancan y escuchan en sus puertos, y luego ejecuta:
+
 ```bash
 ps aux | grep "node server.js" | grep -v grep
 curl -s http://localhost:3001/health && echo ""
 curl -s http://localhost:3002/health && echo ""
 curl -s http://localhost:8080/health && echo ""
 
+
 ```
 
 2. **Lanzar la orquestación completa (`POST /orchestrate`):**
 
 ```bash
+>>>>>>> 546d06a (Actualizar cambios de la práctica)
 curl -i -X POST http://localhost:8080/orchestrate \
   -H "Content-Type: application/json" \
   -d '{}'
@@ -68,4 +79,3 @@ curl -i -X POST http://localhost:8080/orchestrate \
 
 Si en algún momento prefieres usar **Docker Compose** en lugar de los procesos directos de Node.js, puedes levantarlo desde la raíz (`/workspaces/TRABAJO-SOD-3`) con `docker compose up --build -d` y comprobar su estado con `docker compose ps`.
 
-¿Ya tienes arrancados los tres servicios en las terminales 1, 2 y 3 para lanzar la prueba en la 4?
