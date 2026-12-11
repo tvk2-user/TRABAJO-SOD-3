@@ -3,12 +3,13 @@
 ## Comandos
 
 # PARA UNA TERMINAL
+```bash
 ps aux | grep -E "node|3001|3002|8080" | grep -v grep
 curl -i -s http://localhost:3001/health; echo ""
 curl -i -s http://localhost:3002/health; echo ""
 curl -i -s http://localhost:8080/health; echo ""
 env | grep -E "^(ACQUISITION_URL|PREDICTION_URL|PORT|PORT_ACQ|PORT_PRE|PORT_ORQ)="
-
+```
 
 # PARA 4 TERMINLAES
 Aquí tienes los comandos preparados para trabajar en **4 terminales** (tres para mantener los microservicios ejecutándose y una cuarta para comprobar salud y lanzar el flujo completo).
