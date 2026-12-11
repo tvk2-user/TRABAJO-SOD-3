@@ -2,7 +2,7 @@
 
 ## Comandos
 
-#PARA UNA TERMINAL
+# PARA UNA TERMINAL
 ps aux | grep -E "node|3001|3002|8080" | grep -v grep
 curl -i -s http://localhost:3001/health; echo ""
 curl -i -s http://localhost:3002/health; echo ""
