@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Energy Prediction</title>
+</head>
+<body>
+<h1>Predicción de consumo energético</h1>
+<button onclick="predict()">
+Solicitar predicción
+</button>
+<pre id="result"></pre>
+<script>
+async function predict() {
+const response = await fetch(
+"http://localhost:8080/executions",
+{ method: "POST" }
+);
+const data = await response.json();
+document.getElementById("result").textContent =
+JSON.stringify(data, null, 2);
+}
+</script>
+</body>
+</html>
