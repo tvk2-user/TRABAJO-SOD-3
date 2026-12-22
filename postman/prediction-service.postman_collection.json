@@ -1,0 +1,125 @@
+{
+	"info": {
+		"_postman_id": "734b8bb8-3c33-4989-8ae9-34e105549478",
+		"name": "prediction-service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "60339796",
+		"_collection_link": "https://nacidoel4del7-6730633.postman.co/workspace/Javier-Pastor-G%C3%B3mez's-Workspace~d4f5a476-92dc-4865-8785-588d926d9609/collection/60339796-734b8bb8-3c33-4989-8ae9-34e105549478?action=share&source=collection_link&creator=60339796"
+	},
+	"item": [
+		{
+			"name": "Health",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "Ready",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3002/ready",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"ready"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Features",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3002/features",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"features"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Prediction (OK)",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"features\": [2.511, 2.48, 2.474, 0, 2, 1, 1],\n  \"meta\": {\n    \"dataId\": \"6772c1f3e2a0b12345678901\",\n    \"source\": \"orchestrator\",\n    \"correlationId\": \"0f8fad5b-d9cb-469f-a165-70867728950e\"\n  }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3002/predictions",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"predictions"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Prediction (Error 400)",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"features\": [67, 69, 34]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3002/predictions",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3002",
+					"path": [
+						"predictions"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
